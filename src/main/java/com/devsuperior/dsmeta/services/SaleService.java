@@ -106,7 +106,13 @@ public class SaleService {
 
 		LocalDate dtAtual =  LocalDate.ofInstant(Instant.now(), ZoneId.systemDefault());
 
-		String nameFormatado = "%"+  name.toUpperCase() + "%";
+		String nameFormatado;
+		if (name == null || name.trim().isEmpty()) {
+			nameFormatado = "%";
+		} else {
+			nameFormatado = "%" + name.toUpperCase().trim() + "%";
+		}
+
 		LocalDate dataFinal;
 		try {
 			dataFinal = (maxDate != null && !maxDate.trim().isEmpty())

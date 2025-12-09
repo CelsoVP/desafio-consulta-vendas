@@ -51,9 +51,9 @@ public class SaleController {
 	//  2.4  -  Relatório de Vendas(Teste 2) - Por Periodo e Vendedor
 	@GetMapping(value = "/report")
 	public ResponseEntity<Page<SaleMinDTO>> getReport(
-			@RequestParam(value = "minDate", required = false) String minDate,
-			@RequestParam(value = "maxDate", required = false) String maxDate,
-			@RequestParam(value = "name", required = true) String name,
+			@RequestParam(value = "minDate", required = true) String minDate,
+			@RequestParam(value = "maxDate", required = true) String maxDate,
+			@RequestParam(value = "name", required = false) String name,
 			Pageable pageable) {
 		Page<SaleMinDTO> page = service.reportSalesByDatePeriod(
 				minDate, maxDate, name, pageable);
